@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examen Modal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="modal-overlay">
+    <div class="modal">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <div class="exam-info">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+          </div>
+          <h2 class="tituloModulo">Examen HTML</h2>
+          <span id="question-counter">Pregunta 1 de ?</span>
+        </div>
+
+        <div class="time-info">
+          <span><b>TIEMPO</b></span>
+          <span class="time-value" id="timer">00:00</span>
+        </div>
+
+        <!-- Botón cerrar modal -->
+        <button class="cancel-btn" onclick="closeModal()">Cancelar</button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <p class="question" id="question-text"></p>
+        <div id="options-container"></div>
+        <p id="feedback"></p>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="previousQuestion()">Anterior</button>
+        <img src="logo.jpg" alt="Logo" class="footer-logo">
+        <button type="button" class="btn" id="check-btn" onclick="checkAnswer()">Comprobar</button>
+        <button type="button" class="btn" id="next-btn" onclick="nextQuestion()" style="display:none;">Siguiente</button>
+        <!-- Botón ver resumen -->
+        <button type="button" class="btn" id="summary-btn" onclick="showSummary()" style="display:none;">Ver Resumen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Función para cerrar modal y detener timer
+    function closeModal() {
+      document.querySelector(".modal-overlay").style.display = "none";
+      clearInterval(timerInterval);
+    }
+  </script>
+</body>
+
+</html>

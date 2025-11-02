@@ -1,0 +1,209 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f3f6fa;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: white;
+  width: 90%;
+  max-width: 850px;
+  border-radius: 40px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.modal-header {
+  background: #EAF4FF;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 10px 20px;
+  border: 1px solid #0099FF;
+  border-radius: 40px;
+}
+
+.exam-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.option-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border: 2px solid #0099FF;
+  border-radius: 12px;
+  background: #fff;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.option-label input { margin-right: 12px; }
+
+.blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  height: 36px;
+  margin: 4px;
+  padding: 4px 8px;
+  border: 2px dashed #0099FF;
+  border-radius: 8px;
+  background: #f9f9f9;
+  font-weight: bold;
+  color: #555;
+  transition: background 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+
+.blank.drag-over {
+  background: #eaf4ff;
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.tituloModulo {
+  font-weight: bold;
+  font-size: 28px;
+  margin: 0;
+  color: #111;
+  text-align: left;
+}
+
+.progress-bar {
+  width: 180px;
+  height: 8px;
+  background: #dce8fa;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 10%;
+  height: 100%;
+  background: #007bff;
+  transition: width 0.3s ease;
+}
+
+#question-counter {
+  font-size: 14px;
+  color: #555;
+}
+
+.time-info {
+  grid-column: 2;
+  justify-self: center;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #333;
+}
+
+.time-value {
+  color: black;
+  font-weight: bold;
+}
+
+.cancel-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  height: 40px;
+  width: 120px;
+  justify-self: end; 
+}
+.cancel-btn:hover { background: #cc0000; }
+
+.modal-body {
+  background: #EAF4FF;
+  padding: 25px;
+  margin: 10px 20px;
+  border: 1px solid #0099FF;
+  border-radius: 40px;
+  min-height: 250px;
+}
+
+.question {
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.draggable {
+  padding: 6px 12px;
+  background-color: #0099FF;
+  color: white;
+  border-radius: 12px;
+  cursor: grab;
+  user-select: none;
+  font-weight: bold;
+  font-size: 13px;
+  margin: 4px;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.draggable:hover { transform: scale(1.05); }
+.draggable.dragging { opacity: 0.6; }
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 25px;
+}
+
+.footer-logo { height: 28px; opacity: 0.5; }
+
+.btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+.btn:hover { background: #0056b3; }
+
+/* === RESPONSIVO === */
+@media (max-width: 768px) {
+  .modal { width: 95%; border-radius: 20px; }
+  .modal-header { grid-template-columns: 1fr; gap: 12px; text-align: center; }
+  .exam-info { align-items: center; text-align: center; }
+  .time-info { flex-direction: column; gap: 4px; }
+  .cancel-btn { width: 100%; max-width: 200px; }
+  .tituloModulo { font-size: 22px; }
+  .modal-body { padding: 15px; margin: 10px; border-radius: 20px; }
+  .modal-footer { flex-direction: column; gap: 12px; padding: 12px; }
+  .btn { width: 100%; max-width: 300px; }
+  .footer-logo { order: -1; margin-bottom: 10px; }
+}
+@media (max-width: 480px) {
+  .tituloModulo { font-size: 18px; }
+  .btn { font-size: 14px; padding: 8px 12px; }
+  .cancel-btn { font-size: 13px; padding: 6px 10px; }
+}
